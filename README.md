@@ -1,47 +1,53 @@
-# Split Voice
+# A2DP Keep
 
-Talk through a plug-in mic and listen through your headphones in any Android voice chat. Android does not let you choose this. Split Voice does it with [Shizuku](https://shizuku.rikka.app/), without root.
+Keep a classic Bluetooth A2DP playback route while using a different microphone in Android voice chat. A2DP Keep is an experimental Android audio-routing app and a derivative of [Split Voice](https://github.com/meatcar/split-voice), with an added manual-profile option for classic Bluetooth A2DP output.
 
-Plug in a mic and it just works. Profiles and per-app choices are there when you need them.
+## What it changes
 
-<img src="docs/images/screen.png" width="330" alt="Split Voice during a Discord call, using the DJI mic and Jabra headphones">
+Android normally routes classic Bluetooth headset microphone + speaker audio through HFP/SCO for calls. A2DP Keep lets you try a different combination for app-based voice chat: **phone microphone in, Bluetooth A2DP out**. It sets Android's preferred capture and playback routes through the system audio service; it does not transcode audio or increase the Bluetooth radio's bandwidth.
 
-## Get started
+## Requirements
 
-You need Android 16 or 17, a mic that plugs into the phone, such as a wireless mic receiver on USB-C, and headphones. LE Audio headphones work best.
+- Android 16 or 17 (API 36 or 37).
+- [Shizuku](https://shizuku.rikka.app/) started with wireless debugging (ADB shell), not root.
+- A Bluetooth headset that exposes an A2DP output endpoint, plus the phone's built-in microphone.
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/meatcar/split-voice"><img src="docs/images/obtainium.png" height="48" alt="Get it on Obtainium"></a>
+A regular third-party app cannot set the system-wide preferred devices used by other apps. The public Android communication-device API only controls routing for the app that calls it. Shizuku is therefore required for this system-wide routing approach; root is not required.
 
-Install the APK from [Releases](https://github.com/meatcar/split-voice/releases/latest), or add `https://github.com/meatcar/split-voice` to [Obtainium](https://obtainium.imranr.dev/) for updates. Then follow [the tutorial](docs/tutorial.md).
+## Configure a classic Bluetooth headset
 
-## Documentation
+1. Pair the headset normally over Bluetooth and connect it.
+2. Open A2DP Keep, connect to Shizuku and grant its request.
+3. Open **Advanced → Profiles** and create a profile.
+4. Add **Phone mic** to the Mics list.
+5. Add the headset's **Bluetooth A2DP** endpoint to Headphones.
+6. Select this profile under **All apps**, or create an app override for Discord.
+7. Start a voice chat and check the in-app route status/diagnostics. Confirm that Android reports the A2DP output and phone microphone; if Discord selects SCO itself, its own routing has won.
 
-- [Tutorial](docs/tutorial.md): set up and make your first voice chat.
-- [How-to guides](docs/how-to.md): change devices for one call, profiles, per-app choices, after a restart, report a problem.
-- [Reference](docs/reference.md): choices and rules, screen and tile states, messages, settings, permissions, diagnostics.
-- [How it works](docs/explanation.md): why this needs Shizuku and how your audio stays safe.
-- [Compatibility](docs/compatibility.md): tested phones and devices.
+A2DP is exposed only in manual profiles. The existing **Automatic** and **All recordings** policies are unchanged. Do not select the headset's classic Bluetooth microphone if you are trying to keep A2DP playback: that microphone normally requires HFP/SCO.
 
-Split Voice does not record audio and has no internet or microphone permission. See [PRIVACY.md](PRIVACY.md).
+## HyperX Cloud III note
+
+There are different products with similar names. The original **Cloud III Wireless** uses a 2.4 GHz USB dongle and has no Bluetooth connection; use its USB-C dongle with the phone (and a suitable USB adapter if needed). **Cloud III S Wireless** supports both 2.4 GHz and Bluetooth 5.3. Its Bluetooth connection lists classic A2DP/HFP and SBC/AAC codecs, not LE Audio/LC3. For that model, either try the phone-mic + A2DP profile or use the 2.4 GHz USB-C dongle for a more reliable bypass of Bluetooth call-mode switching. See [HyperX Cloud III S specifications](https://hyperx.com/products/hyperx-cloud-iii-s-wireless-gaming-headset) and [the original Cloud III Wireless specifications](https://hyperx.com/products/hyperx-cloud-iii-wireless-gaming-headset).
+
+## Limits and safety
+
+- This is a system routing preference, not a guarantee. Android, the headset firmware, or the voice app can refuse or override it.
+- Cellular calls (`MODE_IN_CALL`) are not guaranteed; this targets app voice chat while Android is in communication mode.
+- If A2DP disappears or the route is rejected, restore routing in the app and use the headset's 2.4 GHz USB dongle or a wired/USB audio path.
+- Shizuku started over wireless debugging must be restarted after a reboot.
+- The app does not record or transmit your audio. Read [PRIVACY.md](PRIVACY.md).
 
 ## Build
 
-On Linux with [Nix](https://nixos.org/download/):
+The project uses the Gradle wrapper. From a Linux environment with Android SDK 36 installed and JDK 17:
 
 ```sh
-git clone https://github.com/meatcar/split-voice.git
-cd split-voice
-nix develop -c ./check
+./gradlew testDebugUnitTest assembleDebug
 ```
 
-The APK is at `app/build/outputs/apk/debug/app-debug.apk`. See [CONTRIBUTING.md](CONTRIBUTING.md) for development instructions.
+The debug APK is written under `app/build/outputs/apk/debug/`.
 
-## Disclaimer
+## Credits and licence
 
-Split Voice uses hidden Android audio APIs and changes system-wide routing during voice chats. You can also [try a default mic for all recordings](docs/how-to.md#try-a-default-mic-for-all-recordings) with Bluetooth headphones. Results vary by phone and Android version. [Clear preferences before uninstalling](docs/how-to.md#uninstall-safely). Report what works for you in a [compatibility report](https://github.com/meatcar/split-voice/issues/new?template=compatibility.yml).
-
-## Credits and license
-
-Inspired by [BTMicFix](https://github.com/Endda/BTMicFix) by Endda. Built with [Shizuku](https://shizuku.rikka.app/) and [meatcar/nix-templates](https://github.com/meatcar/nix-templates).
-
-Licensed under [Apache-2.0](LICENSE). Dependency notices are in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
+A2DP Keep is a derivative of [meatcar/Split Voice](https://github.com/meatcar/split-voice). Original copyright notices and the Apache-2.0 licence are retained. See [LICENSE](LICENSE), [NOTICE](NOTICE), and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).

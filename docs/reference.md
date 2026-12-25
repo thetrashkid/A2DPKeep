@@ -29,7 +29,7 @@ When no listed device is connected, Android chooses for that side. A deleted pro
 | USB or wired mic | USB device, USB headset, wired headset |
 | Headphones | LE Audio headset, hearing aid, wired headset or headphones, USB headset, Bluetooth SCO |
 | Mics in a profile | Phone mic, USB device, headset or accessory, wired headset, LE Audio headset, Bluetooth SCO, line in |
-| Outputs in a profile | Phone speaker or earpiece, LE Audio headset or speaker, hearing aid, wired headset or headphones, USB device or headset, Bluetooth SCO |
+| Outputs in a profile | Phone speaker or earpiece, LE Audio headset or speaker, hearing aid, wired headset or headphones, USB device or headset, Bluetooth SCO, Bluetooth A2DP (manual profiles) |
 
 Profiles find a saved device again by Bluetooth address, by product name for USB and wired devices, and by type for the phone's own devices.
 
@@ -166,3 +166,6 @@ All calls go to `IAudioService` from the shell user. Split Voice also reads the 
 | `getMode`, `isBluetoothScoOn`, `getAudioProductStrategies` | Voice chat state |
 | `getActiveRecordingConfigurations` | Which app records for voice chat, which mic it uses and which recording sources to list in diagnostics |
 | `getActivePlaybackConfigurations` | Which output voice chat sound plays on, and whether it is muted |
+
+
+Classic Bluetooth A2DP is selectable only in a manual profile. It is deliberately excluded from **Automatic** so the existing automatic route policy does not change. Pair it with a different microphone, such as the phone microphone, to avoid requesting the headset microphone over classic Bluetooth. Android or the voice app may still override this preference.

@@ -1,6 +1,6 @@
 # Compatibility
 
-Split Voice changes system-wide routing through hidden Android audio APIs, so results depend on the phone, Android version, receiver and headphones.
+A2DP Keep is an experimental fork of Split Voice. It changes system-wide routing through hidden Android audio APIs, so results depend on the phone, Android version, receiver and headphones.
 
 ## What the app expects
 
@@ -28,3 +28,12 @@ Emulators have no real receivers or headphones, so the table below only lists re
 Open a [compatibility report](https://github.com/meatcar/split-voice/issues/new?template=compatibility.yml). Tap **Copy diagnostics** in the app first and paste the result. Diagnostics exclude device addresses and names.
 
 If **Automatic** does not pick your mic, include that in the report. Other device types are only added once someone can test them on real hardware. A profile works in the meantime.
+
+
+## Classic Bluetooth A2DP profiles
+
+The fork exposes `TYPE_BLUETOOTH_A2DP` as a selectable output in a **manual profile**. To test classic Bluetooth stereo playback during app voice chat, create a profile with **Phone mic** as the input and the headset's **Bluetooth A2DP** endpoint as the output. Then select that profile under All apps or as the relevant app override. Keep the headset microphone out of that profile: using a classic Bluetooth headset microphone normally requires the HFP/SCO path.
+
+This is a routing preference, not a codec or bandwidth unlock. The voice app, telephony stack, vendor audio policy or Bluetooth stack can still choose another route, and some devices may refuse or drop A2DP while in communication mode. Cellular calls are not guaranteed. The original HyperX Cloud III Wireless is 2.4 GHz USB-dongle only and has no Bluetooth path to preserve; connect its USB-C dongle to the phone instead. Cloud III S Wireless adds Bluetooth 5.3 with classic A2DP/HFP; use the phone mic + A2DP profile as an experiment, or use its 2.4 GHz dongle for the more predictable bypass.
+
+No-Shizuku mode is not supported for system-wide routing. Android's public communication-device API is scoped to the calling app; this app needs the privileged audio-routing service access provided by Shizuku's shell process.

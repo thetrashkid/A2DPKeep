@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Split Voice</string>
-    <string name="tagline">Your mic in. Your headphones out. For every voice chat.</string>
+    <string name="app_name">A2DP Keep</string>
+    <string name="tagline">Choose your microphone. Keep your Bluetooth stereo output.</string>
 
     <string name="title_setup">Finish setup</string>
     <string name="title_working">Working…</string>
