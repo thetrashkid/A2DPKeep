@@ -10,7 +10,7 @@
     <string name="title_off">Off</string>
     <string name="title_split">Split</string>
     <string name="title_not_split">Not split</string>
-    <string name="ready_detail">Split Voice steps in when a voice chat starts.</string>
+    <string name="ready_detail">A2DP Keep steps in when a voice chat starts.</string>
     <string name="recordings_waiting">Connect Bluetooth headphones and a USB or wired mic to set a default mic.</string>
     <string name="recordings_ready">Preferred mic: %1$s. Apps can still choose another mic.</string>
     <string name="recordings_partial">Recording types that prefer %1$s: %2$d of %3$d. Tap Copy diagnostics for details.</string>
@@ -22,7 +22,7 @@
     <string name="route_mic">Mic</string>
     <string name="route_headphones">Headphones</string>
     <string name="android_choice">Android\'s choice</string>
-    <string name="why_foreign">Chosen by another app. Split Voice leaves it alone.</string>
+    <string name="why_foreign">Chosen by another app. A2DP Keep leaves it alone.</string>
     <string name="why_no_external_mic">No USB or wired mic connected</string>
     <string name="why_no_bluetooth">No Bluetooth headphones connected</string>
     <string name="why_no_headphones">No headphones connected</string>
@@ -42,7 +42,7 @@
     <string name="check_muted">Muted</string>
     <string name="check_muted_help">Call sound plays, but Android mutes it. Turn up the call volume, and check that the voice app has not deafened you.</string>
     <string name="check_unknown">Activity unknown</string>
-    <string name="check_unknown_help">This phone does not tell Split Voice what call sound plays on. Routing still works.</string>
+    <string name="check_unknown_help">This phone does not tell A2DP Keep what call sound plays on. Routing still works.</string>
     <string name="check_not_recording">Not recording</string>
     <string name="check_not_recording_help">No app records for this call now. The voice app may have muted you, or the call has not connected yet.</string>
     <string name="check_not_playing">Not playing</string>
@@ -54,8 +54,8 @@
     <string name="phone_earpiece">Phone earpiece</string>
 
     <string name="start_shizuku">Start Shizuku to continue.</string>
-    <string name="start_shizuku_restore">Start Shizuku. Split Voice then restores normal audio by itself.</string>
-    <string name="allow_shizuku">Tap Connect, then allow Split Voice in Shizuku.</string>
+    <string name="start_shizuku_restore">Start Shizuku. A2DP Keep then restores normal audio by itself.</string>
+    <string name="allow_shizuku">Tap Connect, then allow A2DP Keep in Shizuku.</string>
     <string name="not_root">Shizuku is running as root. Restart it with wireless debugging.</string>
     <string name="connecting">Connecting to Shizuku…</string>
     <string name="timed_out">Shizuku did not answer. Restart Shizuku, then tap Connect.</string>
@@ -63,19 +63,19 @@
     <string name="cannot_connect">Cannot connect to Shizuku (%1$s).</string>
     <string name="connection_failed">Lost the connection to Shizuku. Start it again.</string>
     <string name="cannot_save_recovery">Cannot save the recovery record, so nothing changed.</string>
-    <string name="restore_failed">Could not restore all audio settings. Reopen Split Voice to try again.</string>
+    <string name="restore_failed">Could not restore all audio settings. Reopen A2DP Keep to try again.</string>
     <string name="no_result">Shizuku gave no answer. Audio state unknown.</string>
     <string name="check_failed">Cannot read audio routing.</string>
 
 
     <string name="setup_install">Install Shizuku</string>
-    <string name="setup_install_body">Shizuku lets Split Voice change audio routing without root.</string>
+    <string name="setup_install_body">Shizuku lets A2DP Keep change audio routing without root.</string>
     <string name="setup_install_action">Get Shizuku</string>
     <string name="setup_start">Start Shizuku</string>
     <string name="setup_start_body">Start it with wireless debugging. Do this again after every restart.</string>
     <string name="setup_start_action">Open Shizuku</string>
     <string name="setup_connect">Connect</string>
-    <string name="setup_connect_body">Allow Split Voice when Shizuku asks.</string>
+    <string name="setup_connect_body">Allow A2DP Keep when Shizuku asks.</string>
     <string name="step_done">Done</string>
     <string name="step_todo">To do</string>
 
@@ -83,7 +83,7 @@
     <string name="options">Options</string>
     <string name="notifications">Notifications</string>
     <string name="notifications_summary">Switch devices during a call without opening the app.</string>
-    <string name="notifications_allowed">On. Shows what Split Voice is doing.</string>
+    <string name="notifications_allowed">On. Shows what A2DP Keep is doing.</string>
     <string name="allow">Allow</string>
     <string name="advanced">Advanced</string>
     <string name="advanced_summary">Profiles and app overrides</string>
@@ -97,14 +97,14 @@
         <item quantity="other">%d overrides</item>
     </plurals>
     <string name="tile">Quick Settings tile</string>
-    <string name="tile_summary">Switch or turn off Split Voice during a call.</string>
-    <string name="tile_summary_added">Added. Swipe down twice to find Split Voice.</string>
+    <string name="tile_summary">Switch or turn off A2DP Keep during a call.</string>
+    <string name="tile_summary_added">Added. Swipe down twice to find A2DP Keep.</string>
     <string name="add_tile">Add</string>
     <string name="tile_added">Tile added.</string>
     <string name="tile_declined">Tile not added.</string>
 
     <string name="help">Help</string>
-    <string name="how_it_works">How Split Voice works</string>
+    <string name="how_it_works">How A2DP Keep works</string>
     <string name="how_it_works_summary">Why it needs Shizuku, and how it keeps your audio safe.</string>
     <string name="troubleshooting">Troubleshooting</string>
     <string name="troubleshooting_summary">What each message means and what to do.</string>
@@ -125,7 +125,7 @@
     <string name="automatic_recordings">All recordings (experimental)</string>
     <string name="recordings_hint">With Bluetooth headphones connected, prefer a USB or wired mic for dictation, videos and voice chats. Playback changes only for voice chats.</string>
     <string name="recordings_summary">The newest USB or wired mic, only with Bluetooth headphones.</string>
-    <string name="off_summary">Android chooses, as if Split Voice were not installed.</string>
+    <string name="off_summary">Android chooses, as if A2DP Keep were not installed.</string>
     <string name="profiles">Profiles</string>
     <string name="profiles_hint">A profile is an ordered list of mics and headphones. Use one when Automatic doesn\'t pick what you want.</string>
     <string name="new_profile">New profile</string>
@@ -144,9 +144,9 @@
     <string name="rename">Rename profile</string>
     <string name="save">Save</string>
     <string name="mics">Mics</string>
-    <string name="mics_hint">Split Voice uses the first one that is connected.</string>
+    <string name="mics_hint">A2DP Keep uses the first one that is connected.</string>
     <string name="headphones">Headphones</string>
-    <string name="headphones_hint">Split Voice uses the first one that is connected.</string>
+    <string name="headphones_hint">A2DP Keep uses the first one that is connected.</string>
     <string name="add_mic">Add mic</string>
     <string name="add_headphones">Add headphones</string>
     <string name="connected">Connected</string>
@@ -158,7 +158,7 @@
     <string name="move_down_device">Move %1$s down</string>
     <string name="remove_device">Remove %1$s</string>
     <string name="back">Back</string>
-    <string name="connect_to_add">Connect Split Voice to Shizuku first. It lists devices through Shizuku.</string>
+    <string name="connect_to_add">Connect A2DP Keep to Shizuku first. It lists devices through Shizuku.</string>
     <string name="no_mics_to_add">No other mics are connected. Connect one, then add it.</string>
     <string name="no_headphones_to_add">No other headphones are connected. Connect them, then add them.</string>
     <string name="delete_profile">Delete profile</string>
@@ -167,7 +167,7 @@
     <string name="delete">Delete</string>
 
     <string name="url_shizuku_download" translatable="false">https://shizuku.rikka.app/download/</string>
-    <string name="url_how_it_works" translatable="false">https://github.com/meatcar/split-voice/blob/main/docs/explanation.md</string>
-    <string name="url_troubleshooting" translatable="false">https://github.com/meatcar/split-voice/blob/main/docs/reference.md#messages</string>
-    <string name="url_report_problem" translatable="false">https://github.com/meatcar/split-voice/issues/new/choose</string>
+    <string name="url_how_it_works" translatable="false">https://github.com/thetrashkid/A2DPKeep/blob/main/docs/classic-bluetooth-a2dp.md</string>
+    <string name="url_troubleshooting" translatable="false">https://github.com/thetrashkid/A2DPKeep/blob/main/docs/reference.md#messages</string>
+    <string name="url_report_problem" translatable="false">https://github.com/thetrashkid/A2DPKeep/issues/new</string>
 </resources>
