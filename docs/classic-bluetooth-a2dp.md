@@ -1,27 +1,33 @@
 # Classic Bluetooth A2DP profile output
 
-## Why this exists
+## Goal
 
-Classic Bluetooth generally separates high-quality media playback (A2DP) from bidirectional headset-call audio (HFP/SCO). A classic headset microphone is normally available through HFP/SCO, which causes the familiar call-mode quality reduction. A different microphone can allow Android to keep the A2DP playback endpoint for the call output, provided the phone and app accept that combination.
+Keep the headset connected over Bluetooth and try to preserve A2DP media playback during an app voice chat, while the phone's built-in microphone captures speech. This leaves the phone's USB-C port free for charging and does not require the headset's 2.4 GHz USB dongle.
+
+## HyperX Cloud III S Wireless
+
+HyperX specifies Bluetooth 5.3 with classic A2DP and HFP profiles, and lists SBC, MPEG-2 and AAC-LC codecs. It does not list LE Audio/LC3. A2DP is the headset's media playback profile; HFP/SCO is the bidirectional headset-call profile. The Cloud III S's Bluetooth path should therefore be tested with the phone mic + A2DP output combination, not with the headset microphone.
 
 ## Configuration
 
-Create a manual profile with **Phone mic** as input and the Bluetooth headset's **Bluetooth A2DP** endpoint as output. Apply it to **All apps** or to a specific voice-app override. This sets system-level preferred devices for the `VOICE_COMMUNICATION` capture preset and the playback strategy used for `USAGE_VOICE_COMMUNICATION`. It does not replace the app's own device selection.
+Create a manual profile with **Phone mic** as input and **Bluetooth A2DP · [headset name]** as output. Apply it to All apps or create an override for the voice app. Do not select **Bluetooth SCO** or the headset microphone. The A2DP endpoint is intentionally excluded from the Automatic headphone list so that existing automatic routing is unchanged.
 
-The A2DP endpoint is intentionally absent from the Automatic headphone list. This keeps existing automatic behaviour unchanged and makes the potentially incompatible route an explicit user choice.
+## What to verify during a voice chat
 
-## What to expect
+1. A2DP remains connected after the voice chat starts.
+2. Diagnostics show the phone microphone as the preferred/actual capture endpoint.
+3. Diagnostics show Bluetooth A2DP as the preferred/actual playback endpoint.
+4. The route remains A2DP for the duration of the call, rather than reverting to SCO.
+5. The voice app does not show or choose a separate headset-call route.
 
-- The phone microphone is used for outgoing speech if the voice app honours Android's preferred capture device.
-- A2DP can provide stereo/high-quality playback if Android keeps the A2DP endpoint active during communication mode.
-- Selecting the headset microphone usually requires HFP/SCO and defeats the purpose.
-- If Discord or another app explicitly selects its communication device, that app may override the system preference. Check route status during a live call.
-- Cellular telephony calls are outside the supported guarantee.
+A preferred-device report is not by itself proof that sound is reaching that device. Confirm the actual route and listen for the quality change during a real call.
 
 ## Privilege requirement
 
-Android's public `AudioManager.setCommunicationDevice()` API is for the calling application, not a way for an ordinary app to reroute unrelated apps. The system-wide preference methods used here live behind privileged audio-service access (`MODIFY_AUDIO_ROUTING`). A normal app cannot obtain this signature/privileged permission. Shizuku starts the routing helper as the Android shell user, which is why Shizuku is required but root is not.
+Android's public `AudioManager.setCommunicationDevice()` API applies to the calling app. The system-wide preferred-device methods used here require privileged audio-service access (`MODIFY_AUDIO_ROUTING`). An ordinary app cannot obtain that signature permission. Shizuku starts the routing helper as Android's shell user, which is why Shizuku is required but root is not.
 
-## Headset-specific note
+## Limits
 
-The original HyperX Cloud III Wireless is a 2.4 GHz USB-dongle product, not a Bluetooth headset. The Cloud III S Wireless adds classic Bluetooth 5.3 with A2DP and HFP; HyperX lists SBC/AAC, not LE Audio/LC3. If using the original Cloud III, connect the USB-C 2.4 GHz dongle to the phone instead. If using the Cloud III S over Bluetooth, this profile is an experiment; its USB-C 2.4 GHz dongle is the more predictable route.
+This is a route preference, not a codec unlock. Android audio policy, REDMAGIC's vendor implementation, the voice app or the Bluetooth stack can reject the A2DP route or suspend it when communication mode starts. A2DP playback may negotiate SBC or AAC; A2DP Keep does not force either codec. The Cloud III S does not list LE Audio/LC3. Cellular calls are not guaranteed.
+
+No real Cloud III S + REDMAGIC 11 Pro hardware result has been verified yet. The Android 16/17 emulator workflow verifies routing API compatibility only; it cannot model a real Bluetooth connection.

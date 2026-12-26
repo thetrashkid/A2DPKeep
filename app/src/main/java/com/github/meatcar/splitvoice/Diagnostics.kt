@@ -60,7 +60,7 @@ object Diagnostics {
 
     fun report(context: Context, routes: RouteController): String = buildString {
         fun add(name: String, value: String) = append(name).append(": ").append(value).append('\n')
-        append("Split Voice diagnostics\n")
+        append("A2DP Keep diagnostics\n")
         add("App", version(context))
         add("Android", "${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
         add("Phone", "${Build.MANUFACTURER} ${Build.MODEL}")

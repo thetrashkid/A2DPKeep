@@ -9,7 +9,7 @@ android {
     compileSdk 36
     buildToolsVersion '36.0.0'
     defaultConfig {
-        applicationId 'com.github.meatcar.splitvoice'
+        applicationId 'com.github.thetrashkid.a2dpkeep'
         minSdk 36
         targetSdk 36
         versionCode((findProperty('versionCode') ?: '1') as int)

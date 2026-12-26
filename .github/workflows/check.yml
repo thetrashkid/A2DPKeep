@@ -29,7 +29,7 @@ jobs:
         run: nix develop -c ./check lintRelease assembleRelease
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: split-voice-development
+          name: a2dp-keep-debug
           path: |
             app/build/outputs/apk/debug/app-debug.apk
             app/build/reports/tests/

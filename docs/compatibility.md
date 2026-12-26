@@ -1,39 +1,36 @@
 # Compatibility
 
-A2DP Keep is an experimental fork of Split Voice. It changes system-wide routing through hidden Android audio APIs, so results depend on the phone, Android version, receiver and headphones.
+A2DP Keep is an experimental fork of Split Voice. It changes system-wide routing through hidden Android audio APIs, so results depend on the phone, Android version, Bluetooth stack, voice app and headset.
 
 ## What the app expects
 
-- Android 16 or 17.
+- Android 16 or 17 (API 36 or 37).
 - Shizuku started over wireless debugging, not root.
-- For **Automatic**: a mic Android sees as a USB device, USB headset or wired headset. LE Audio headphones are the tested pairing.
-- For profiles: any mic and output Android lists. Android may refuse some; Split Voice then moves to the next one.
+- A built-in phone microphone and a connected Bluetooth A2DP output endpoint.
+- A manual profile with the phone microphone selected as input and the A2DP endpoint selected as output.
 
-## Verified
+## Verified by automation
 
-Split Voice supports the two newest Android versions, Android 16 and 17. Each release can change the hidden audio APIs, so support for the oldest version ends when a new one ships.
+The Instrumented GitHub Actions workflow runs on Android 16 and 17 emulators. It checks that the hidden audio service calls still exist and that routing state can be inspected and changed as the shell user. Unit tests cover device selection and profile planning.
 
-The **Instrumented** workflow runs every week on emulators for both (API 36 and 37). On each, it runs the routing code as the shell user, as Shizuku does. It checks that the hidden audio calls still exist, set and clear the phone's own mic and speaker, and report which app records for voice chat. Unit tests cover the choices, profiles, screens, tile, notification and recovery logic on both.
+Emulators do not contain real Bluetooth radios, headset firmware or the REDMAGIC audio policy. A passing emulator workflow is not proof that A2DP will remain active during a real voice chat.
 
-Emulators have no real receivers or headphones, so the table below only lists reports from real hardware. To run the same check on your phone, see [Check a phone with adb](how-to.md#check-a-phone-with-adb).
+## HyperX Cloud III S Wireless
+
+HyperX lists Bluetooth 5.3, A2DP and HFP profiles, and SBC/MPEG-2/AAC-LC codecs for this headset. The proposed profile is **Phone mic + Bluetooth A2DP output**. The headset microphone should not be selected because that normally requests HFP/SCO. The headset does not list LE Audio/LC3.
+
+## REDMAGIC 11 Pro
+
+Target Android level is API 36, which matches the Android 16 target. **Real-device compatibility is not yet verified.** A successful emulator check does not test whether REDMAGIC's vendor audio policy keeps the Cloud III S's A2DP endpoint connected while an app enters communication mode.
 
 ## Reports
 
-| Phone | Android | Receiver | Headphones | Result |
-| --- | --- | --- | --- | --- |
-| _No reports yet_ | | | | |
+| Phone | Android | Headset | Result |
+| --- | --- | --- | --- |
+| No real-device reports yet | | | |
 
-## Add your device
+To report a result, copy diagnostics from the app during an active voice chat. Diagnostics exclude device addresses and names. Record whether the requested and actual output remain Bluetooth A2DP, and whether the input remains the phone microphone.
 
-Open a [compatibility report](https://github.com/meatcar/split-voice/issues/new?template=compatibility.yml). Tap **Copy diagnostics** in the app first and paste the result. Diagnostics exclude device addresses and names.
+## Limitations
 
-If **Automatic** does not pick your mic, include that in the report. Other device types are only added once someone can test them on real hardware. A profile works in the meantime.
-
-
-## Classic Bluetooth A2DP profiles
-
-The fork exposes `TYPE_BLUETOOTH_A2DP` as a selectable output in a **manual profile**. To test classic Bluetooth stereo playback during app voice chat, create a profile with **Phone mic** as the input and the headset's **Bluetooth A2DP** endpoint as the output. Then select that profile under All apps or as the relevant app override. Keep the headset microphone out of that profile: using a classic Bluetooth headset microphone normally requires the HFP/SCO path.
-
-This is a routing preference, not a codec or bandwidth unlock. The voice app, telephony stack, vendor audio policy or Bluetooth stack can still choose another route, and some devices may refuse or drop A2DP while in communication mode. Cellular calls are not guaranteed. The original HyperX Cloud III Wireless is 2.4 GHz USB-dongle only and has no Bluetooth path to preserve; connect its USB-C dongle to the phone instead. Cloud III S Wireless adds Bluetooth 5.3 with classic A2DP/HFP; use the phone mic + A2DP profile as an experiment, or use its 2.4 GHz dongle for the more predictable bypass.
-
-No-Shizuku mode is not supported for system-wide routing. Android's public communication-device API is scoped to the calling app; this app needs the privileged audio-routing service access provided by Shizuku's shell process.
+A2DP is available only in manual profiles and intentionally excluded from Automatic. Android or the voice app can override the preference. Some devices suspend A2DP during communication mode; Shizuku cannot override a Bluetooth stack or headset firmware restriction. Cellular telephony calls are not guaranteed.
