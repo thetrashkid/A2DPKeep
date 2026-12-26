@@ -18,6 +18,9 @@ import org.json.JSONException
 import rikka.shizuku.Shizuku
 import java.util.concurrent.Executors
 
+internal fun routeServiceComponent(context: Context): ComponentName =
+    ComponentName(context, RouteService::class.java)
+
 class RouteController(context: Context) {
     sealed interface State {
         data object Setup : State
@@ -65,9 +68,10 @@ class RouteController(context: Context) {
     private val listeners = mutableListOf<Runnable>()
     private val settingsChanged = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> refresh() }
     private val connectionTimeout = Runnable { connectionTimedOut() }
-    private val arguments = Shizuku.UserServiceArgs(
-        ComponentName("com.github.meatcar.splitvoice", RouteService::class.java.name))
-        .daemon(false).processNameSuffix("routes").debuggable(false).version(4)
+    // Shizuku verifies that the component package belongs to the calling app UID.
+    // Use the installed applicationId, not the source-code namespace.
+    private val arguments = Shizuku.UserServiceArgs(routeServiceComponent(this.context))
+        .daemon(false).processNameSuffix("routes").debuggable(false).version(5)
     private var service: IRouteService? = null
     private var busy = false
     private var dirty = false
@@ -136,7 +140,9 @@ class RouteController(context: Context) {
         } catch (e: Exception) {
             main.removeCallbacks(connectionTimeout)
             binding = false
-            show(string(R.string.cannot_connect, e.javaClass.simpleName))
+            val detail = e.message?.takeIf { it.isNotBlank() }
+            show(if (detail == null) string(R.string.cannot_connect, e.javaClass.simpleName)
+                else string(R.string.cannot_connect_detail, e.javaClass.simpleName, detail))
         }
     }
 

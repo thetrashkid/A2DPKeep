@@ -61,6 +61,7 @@
     <string name="timed_out">Shizuku did not answer. Restart Shizuku, then tap Connect.</string>
     <string name="permission_denied">Shizuku access denied. Tap Connect to ask again.</string>
     <string name="cannot_connect">Cannot connect to Shizuku (%1$s).</string>
+    <string name="cannot_connect_detail">Cannot connect to Shizuku (%1$s): %2$s</string>
     <string name="connection_failed">Lost the connection to Shizuku. Start it again.</string>
     <string name="cannot_save_recovery">Cannot save the recovery record, so nothing changed.</string>
     <string name="restore_failed">Could not restore all audio settings. Reopen A2DP Keep to try again.</string>
