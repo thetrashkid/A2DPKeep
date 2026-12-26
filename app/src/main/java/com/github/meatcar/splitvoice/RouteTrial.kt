@@ -87,7 +87,8 @@ object RouteTrial {
             if (!request.containsKey(side + "Expected")) continue
             val wanted = Device.fromBundle(request.getBundle(side + "Wanted"))
             val outcome = try {
-                route(backend, target, Device.fromBundles(request, side + "Expected"), wanted, connected)
+                route(backend, target, Device.fromBundles(request, side + "Expected"), wanted, connected,
+                    request.getBoolean("force"))
             } catch (unsupported: IllegalStateException) {
                 if (!target.extra) throw unsupported
                 continue
@@ -101,7 +102,7 @@ object RouteTrial {
 
     // NOTE: compare-and-set; a preference that is neither ours nor empty belongs to another app
     @JvmStatic @JvmOverloads fun route(backend: Backend, route: Target, expected: List<Device>, wanted: Device?,
-                                       recordingDevices: List<Device>? = null): Side {
+                                       recordingDevices: List<Device>? = null, force: Boolean = false): Side {
         val target = wanted?.takeIf {
             when {
                 recordingDevices == null -> !route.extra && backend.mode() == AudioManager.MODE_IN_COMMUNICATION
@@ -114,7 +115,10 @@ object RouteTrial {
         val current = backend.preferences(route)
         val ours = expected.any { holds(current, it) }
         if (holds(current, target)) return Side(if (ours) target else null, current, foreign = false, refused = false)
-        if (current.isNotEmpty() && !ours) return Side(null, current, foreign = true, refused = false)
+        // Keep compare-and-set protection by default. An explicit profile may take over
+        // an existing voice route, but never clears a foreign preference when wanted is null.
+        if (current.isNotEmpty() && !ours && !(force && target != null))
+            return Side(null, current, foreign = true, refused = false)
         try {
             backend.prefer(route, target)
         } catch (refused: IllegalStateException) {

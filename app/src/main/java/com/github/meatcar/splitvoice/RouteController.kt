@@ -263,7 +263,12 @@ class RouteController(context: Context) {
             Target.OUTPUT -> plan.headphones
             else -> recordingMic
         }
-        val request = Bundle().apply { putBoolean("recordings", recordings) }
+        val request = Bundle().apply {
+            putBoolean("recordings", recordings)
+            // An explicitly selected profile is the user's instruction to take control
+            // of the voice route, even if another app selected the previous preference.
+            putBoolean("force", !recordings)
+        }
         val before = journal.edit()
         for (target in Target.entries) {
             val key = target.key

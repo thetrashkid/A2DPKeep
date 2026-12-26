@@ -90,6 +90,27 @@ public class RouteTrialTest {
         assertTrue(RouteTrial.holds(theirs.actual(), SPEAKER));
     }
 
+    @Test public void explicitProfileCanTakeOverForeignVoicePreference() throws Exception {
+        MemoryBackend audio = new MemoryBackend();
+        audio.output.add(SPEAKER);
+
+        RouteTrial.Side side = RouteTrial.route(audio, Target.OUTPUT, List.of(), JABRA, null, true);
+
+        assertFalse(side.foreign());
+        assertTrue(JABRA.sameEndpoint(side.owned()));
+        assertTrue(RouteTrial.holds(audio.output, JABRA));
+    }
+
+    @Test public void automaticModeStillLeavesForeignPreferenceAlone() throws Exception {
+        MemoryBackend audio = new MemoryBackend();
+        audio.output.add(SPEAKER);
+
+        RouteTrial.Side side = RouteTrial.route(audio, Target.OUTPUT, List.of(), JABRA);
+
+        assertTrue(side.foreign());
+        assertTrue(RouteTrial.holds(audio.output, SPEAKER));
+    }
+
     @Test public void aPreferenceThatAlreadyMatchesIsNotClaimed() throws Exception {
         MemoryBackend audio = new MemoryBackend();
         audio.output.add(JABRA);
