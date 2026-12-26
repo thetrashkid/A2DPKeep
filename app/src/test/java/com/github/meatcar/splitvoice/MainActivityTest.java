@@ -79,7 +79,7 @@ public class MainActivityTest {
             controller.recreate();
             MainActivity activity = controller.get();
             assertEquals("Restore needed", text(activity, R.id.status_title));
-            assertEquals("Start Shizuku. Split Voice then restores normal audio by itself.", text(activity, R.id.status));
+            assertEquals("Start Shizuku. A2DP Keep then restores normal audio by itself.", text(activity, R.id.status));
             assertEquals(View.VISIBLE, activity.findViewById(R.id.setup).getVisibility());
             capture(activity, "recovery");
         }
@@ -89,7 +89,7 @@ public class MainActivityTest {
         try (var controller = launchConnected(new FakeRouteService(PHONE_MIC, SPEAKER, JABRA, DJI))) {
             MainActivity activity = controller.get();
             assertEquals("Ready", text(activity, R.id.status_title));
-            assertEquals("Split Voice steps in when a voice chat starts.", text(activity, R.id.status));
+            assertEquals("A2DP Keep steps in when a voice chat starts.", text(activity, R.id.status));
             assertEquals(View.GONE, activity.findViewById(R.id.setup).getVisibility());
             assertEquals(View.GONE, activity.findViewById(R.id.routes).getVisibility());
             assertTrue(text(activity, R.id.advanced).contains("Profiles and app overrides"));

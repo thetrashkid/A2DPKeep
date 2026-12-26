@@ -309,7 +309,7 @@ public class RouteControllerTest {
         RouteController routes = connect(remote);
         assertTrue(RouteTrial.holds(remote.audio.input, DJI));
         assertTrue(RouteTrial.holds(remote.audio.output, SPEAKER));
-        assertLine("Phone speaker", "Chosen by another app. Split Voice leaves it alone.", routes.line(routes.status(), false));
+        assertLine("Phone speaker", "Chosen by another app. A2DP Keep leaves it alone.", routes.line(routes.status(), false));
 
         hangUp(remote);
         refresh(routes);

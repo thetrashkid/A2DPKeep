@@ -36,7 +36,7 @@ public class SmokeTest {
                 activity.findViewById(R.id.diagnostics).performClick();
                 String report = activity.getSystemService(ClipboardManager.class)
                         .getPrimaryClip().getItemAt(0).getText().toString();
-                assertTrue(report, report.startsWith("Split Voice diagnostics"));
+                assertTrue(report, report.startsWith("A2DP Keep diagnostics"));
                 assertTrue(report, report.contains("Shizuku: not running"));
             });
         }
